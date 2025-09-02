@@ -119,7 +119,6 @@ class _StartPageState extends State<StartPage>
                       child: Text('EduVoice'),
                     ),
                     const SizedBox(height: 20),
-
                     // ✅ Tagline
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 32.0),

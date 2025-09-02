@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_new_app/api/api_profile.dart';
 
 class UploadVideoScreen extends StatefulWidget {
   const UploadVideoScreen({super.key});
@@ -8,6 +9,8 @@ class UploadVideoScreen extends StatefulWidget {
 }
 
 class _UploadVideoScreenState extends State<UploadVideoScreen> {
+  Map<String, dynamic> data = {};
+  bool isLoading = true;
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _classController = TextEditingController();
   final TextEditingController _subjectController = TextEditingController();
@@ -30,6 +33,37 @@ class _UploadVideoScreenState extends State<UploadVideoScreen> {
     _subjectController.dispose();
     _descriptionController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getVideos();
+  }
+
+  Future<void> getVideos() async {
+    try {
+      final response = await AuthApi.getVideosData();
+
+      // print(response,'jnjrcunucrunununt');
+       print(
+        "Full Response Body: ${response['body']}",
+      );
+
+      if (response['statusCode'] == 200) {
+        setState(() {
+          data = response['body'] ?? {};
+          isLoading = false;
+        });
+      } else {
+        throw Exception('Failed to load data');
+      }
+    } catch (e) {
+      print("❌ Profile Fetch Error: $e");
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
 
   @override

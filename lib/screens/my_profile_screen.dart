@@ -9,6 +9,8 @@ class MyProfileScreen extends StatefulWidget {
 }
 
 class _MyProfileScreenState extends State<MyProfileScreen> {
+  Map<String, dynamic> data = {};
+
   @override
   void initState() {
     super.initState();
@@ -36,7 +38,24 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
   Future<void> getProfileData() async {
     try {
       final response = await AuthApi.getProfile();
-      print("$response This is my Profile response====>>>>>>>>>>>>.");
+      // print("$response This is my Profile response====>>>>>>>>>>>>.");
+
+      if (response['statusCode'] == 200) {
+        setState(() {
+          data = response['body']; // Store map data
+        });
+
+        // ✅ Print all keys and values
+        // data.forEach((key, value) {
+        //   print("$key : $value");
+        // });
+
+        // // ✅ Example: Print specific values
+        // print("Name: ${data['name']}");
+        // print("Email: ${data['email']}");
+      } else {
+        throw Exception('Failed to load data');
+      }
     } catch (e) {
       print("❌ Profile Fetch Error: $e");
     }
@@ -68,43 +87,43 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            buildInfoRow('Student Name', 'GAURAV KUMAR RAJU'),
-            buildInfoRow('Student ID', 'GU-2023-3443'),
-            buildInfoRow('Admission ID', 'SEDAE4706'),
-            Row(
-              children: [
-                Expanded(child: buildInfoRow('Gender', 'Male')),
-                Expanded(child: buildInfoRow('Date of Birth', '30/10/2004')),
-              ],
-            ),
-            buildInfoRow('Email ID', 'gauravraju880@gmail.com'),
-            buildInfoRow('Mobile Number', '+91-9915484979'),
-            buildInfoRow(
-              'Address',
-              'VILLAGE CHAK GUJRAN POST OFFICE PIPLANWALA, '
-                  'TEHSIL AND DISTRICT : HOSHIARPUR, PUNJAB, 146001, '
-                  'Hoshiarpur, 146001, INDIA',
-            ),
-            buildInfoRow('Date of Registration', '27/06/2023'),
-            buildInfoRow('Father Name', 'Mr. MULKH RAJ'),
-            buildInfoRow('Mother Name', 'Ms. KAMLA DEVI'),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Text(
-                'Std id: GU-2023-3443',
-                style: TextStyle(fontSize: 12, color: Colors.black54),
-              ),
-            ),
+            buildInfoRow('Student Name', data['name']),
+            buildInfoRow('Student ID', data['studentGuid']),
+            // buildInfoRow('Admission ID', 'SEDAE4706'),
+            // Row(
+            //   children: [
+            //     Expanded(child: buildInfoRow('Gender', 'Male')),
+            //     Expanded(child: buildInfoRow('Date of Birth', '30/10/2004')),
+            //   ],
+            // ),
+            buildInfoRow('Email ID', data['email']),
+            buildInfoRow('Mobile Number', data['contactNumber']),
+            // buildInfoRow(
+            //   'Address',
+            //   'VILLAGE CHAK GUJRAN POST OFFICE PIPLANWALA, '
+            //       'TEHSIL AND DISTRICT : HOSHIARPUR, PUNJAB, 146001, '
+            //       'Hoshiarpur, 146001, INDIA',
+            // ),
+            buildInfoRow('Role', data['role']),
+            buildInfoRow('Father Name', data['fatherName']),
+            buildInfoRow('Mother Name', data['motherName']),
+            // const Padding(
+            //   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            //   child: Text(
+            //     'Std id: GU-2023-3443',
+            //     style: TextStyle(fontSize: 12, color: Colors.black54),
+            //   ),
+            // ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _onEditPressed(context),
-        icon: const Icon(Icons.edit),
-        label: const Text('Edit'),
-        backgroundColor: Colors.teal,
-        elevation: 6,
-      ),
+      // floatingActionButton: FloatingActionButton.extended(
+      //   onPressed: () => _onEditPressed(context),
+      //   icon: const Icon(Icons.edit),
+      //   label: const Text('Edit'),
+      //   backgroundColor: Colors.teal,
+      //   elevation: 6,
+      // ),
     );
   }
 }
